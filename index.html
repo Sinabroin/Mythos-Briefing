@@ -214,7 +214,21 @@ body{
   .hero .label{font-size:12px;}
   .hero .title{font-size:17px;}
   .hero .sub{font-size:14px;}
-  .hero .sub li::before{font-size:16px;}
+  /* 키 메세지 서브항목: 불릿 / 라벨 / 내용 3컬럼 정렬 */
+  .hero .sub li{
+    display:grid;
+    grid-template-columns:18px auto 1fr;
+    align-items:baseline;
+    column-gap:5px;
+    row-gap:0;
+  }
+  .hero .sub li::before{
+    font-size:16px;
+    line-height:1.6;
+  }
+  .hero .sub li b{
+    white-space:nowrap;
+  }
 
   /* 섹션 제목 */
   .sec-title{font-size:16px;}
@@ -425,7 +439,7 @@ body{
             <div class="tt">3) 배포 보류 및 방어 연합 '<span class="hl">프로젝트 글래스윙(Project Glasswing)</span>' 구축</div>
             <ul>
               <li>통제 불가 판단 → <b>일반 배포 전면 보류</b></li>
-              <li>AWS·애플·구글·크라우드스트라이크 등과 <b>방어 연합 구성</b>, 최대 <b>1억 달러 수준의 토큰</b> 배정</li>
+              <li>빅테크·보안·금융·통신 등 <b>12개사 및 40개 공공기관과 방어 연합 구성</b>, 최대 <b>1억 달러 수준의 토큰</b> 배정</li>
               <li>각 기관이 미토스로 <b>자기 시스템 취약점을 직접 찾고 수정</b>하는 선제 방어 구조</li>
             </ul>
           </div>
