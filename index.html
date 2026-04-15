@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>260415_AI 경영 T&I_Mythos 이슈 브리핑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap');
+
+:root{
+  --blue:#003087;
+  --blue2:#0F4C9A;
+  --line:#D8E0EA;
+  --bg:#F6F8FB;
+  --text:#1F2937;
+  --sub:#667085;
+  --white:#FFFFFF;
+  --soft:#EEF3FA;
+  --warn:#FFF6E8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#e8e8e8;
+  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+  color:var(--text);
+  font-size:12px;
+  line-height:1.5;
+}
+.page{
+  width:794px;
+  min-height:1123px;
+  margin:28px auto;
+  background:#fff;
+  padding:28px 34px 28px;
+  box-shadow:0 4px 24px rgba(0,0,0,.18);
+}
+.hd-header{
+  display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:6px;
+}
+.hd-logo{font-size:22px;font-weight:900;color:#111;line-height:1;letter-spacing:-.03em}
+.hd-logo span{display:block;font-size:11px;font-weight:400;color:#8A94A6;margin-bottom:2px;letter-spacing:.05em}
+.hd-date{text-align:right;font-size:12px;font-weight:500;line-height:1.35}
+.hd-date .yr{display:block;font-size:11px;color:#8A94A6}
+.hd-rule{height:3px;background:var(--blue);margin-top:6px}
+.hd-rule2{height:1px;background:#C8D0DB;margin-bottom:14px}
+
+.doc-title-block{text-align:center;margin-bottom:12px}
+.doc-title{font-size:17px;font-weight:800;color:#111;line-height:1.35}
+.doc-subtitle{font-size:10px;color:#667085;margin-top:4px;line-height:1.55;letter-spacing:.01em}
+
+.hero{
+  border:1px solid #C9D7ED;border-left:5px solid var(--blue);border-radius:4px;
+  background:linear-gradient(135deg,#F8FBFF 0%,#EEF4FC 100%);
+  padding:12px 14px;margin-bottom:10px;
+}
+.hero .label{font-size:10px;font-weight:800;color:var(--blue2);letter-spacing:.08em;margin-bottom:4px}
+.hero .title{font-size:15px;font-weight:900;color:#111;line-height:1.45;letter-spacing:-.02em}
+.hero .sub{margin-top:6px;font-size:10.8px;color:#4B5563;line-height:1.55}
+.hero .sub ul{list-style:none;padding-left:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.hero .sub li{display:flex;align-items:baseline;gap:7px}
+.hero .sub li::before{content:"•";font-size:13px;color:var(--blue2);font-weight:800;flex-shrink:0;line-height:1}
+.hero .sub li b{color:#111;font-weight:800}
+
+.top-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;
+}
+.top-card{
+  border:1px solid var(--line);border-radius:4px;background:#FBFCFE;padding:10px 11px;min-height:80px;
+}
+.top-card .k{font-size:9px;font-weight:800;color:#7A8699;letter-spacing:.06em;margin-bottom:5px}
+.top-card .v{font-size:12.6px;font-weight:800;color:#111;line-height:1.4;margin-bottom:4px}
+.top-card .d{font-size:10.1px;color:#5B6472;line-height:1.44}
+
+.section{margin-bottom:11px}
+.section-div{height:1px;background:#E3E8F0;margin:11px 0}
+.sec-title{
+  display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#111;margin-bottom:7px;
+}
+.sec-title .bar{width:4px;height:14px;background:var(--blue);border-radius:2px;flex-shrink:0}
+
+.grid-2{display:grid;grid-template-columns:1.04fr .96fr;gap:10px}
+
+.fact-list{display:flex;flex-direction:column;gap:6px}
+.fact-item{
+  border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;background:#FCFDFE;
+  padding:7px 10px;
+}
+.fact-item .tt{font-size:11px;font-weight:800;color:#111;margin-bottom:4px}
+.fact-item .dd{font-size:10.3px;color:#546170;line-height:1.44}
+.fact-item ul{padding-left:13px;margin-top:2px;display:flex;flex-direction:column;gap:2px}
+.fact-item li{font-size:10.3px;color:#546170;line-height:1.44}
+
+.timeline{display:flex;flex-direction:column;gap:5px}
+.time-item{display:grid;grid-template-columns:54px 1fr;gap:7px}
+.time-date{
+  background:#EEF3FA;border:1px solid #C5D8F0;border-radius:3px;text-align:center;
+  font-size:10.4px;font-weight:800;color:var(--blue);padding:6px 4px;
+}
+.time-box{
+  border:1px solid var(--line);border-left:3px solid var(--blue2);border-radius:3px;background:#FCFDFE;
+  padding:6px 9px;
+}
+.time-title{font-size:10.8px;font-weight:800;color:#111;margin-bottom:2px}
+.time-desc{font-size:9.9px;color:#556070;line-height:1.4}
+
+.table{
+  width:100%;border-collapse:collapse;font-size:10.5px;
+}
+.table th{
+  background:#EEF3FA;color:var(--blue);border:1px solid var(--line);padding:5px 7px;text-align:center;font-weight:800;
+}
+.table td{
+  border:1px solid var(--line);padding:5px 7px;vertical-align:middle;line-height:1.38;
+}
+.table td.metric{width:26%;background:#F9FBFD;font-weight:700;color:#334155;font-size:10.3px}
+.table td.num{text-align:center;font-weight:800;color:#111;vertical-align:middle}
+.table tr.cat-row td{background:#E8EDF5;font-size:9.2px;font-weight:800;color:var(--blue);padding:3px 7px;letter-spacing:.04em;border:1px solid #C5D3E8}
+.table tr.cat-row-warn td{background:#FFF0EE;font-size:9.2px;font-weight:800;color:#C0392B;padding:3px 7px;letter-spacing:.04em;border:1px solid #F5C6C1}
+.mythos-cell{text-align:center}
+.mythos-val{font-size:12px;font-weight:800;color:#111}
+.mythos-bar-wrap{height:5px;background:#DDE4EE;border-radius:3px;margin:3px auto 2px;overflow:hidden;max-width:72px}
+.mythos-bar-fill{height:5px;border-radius:3px}
+.mythos-bar-blue{background:var(--blue)}
+.mythos-bar-red{background:#DC2626}
+.gap-badge{display:inline-block;font-size:8.5px;font-weight:800;border-radius:2px;padding:0px 3px;margin-top:1px}
+.gap-red{color:#C0392B;background:#FEE9E7}
+.gap-blue{color:#003087;background:#E8EFF9}
+.ver{font-size:8.4px;color:#8A94A6;font-weight:400;display:block;margin-top:2px}
+
+.foot{
+  margin-top:5px;font-size:9.3px;color:#667085;line-height:1.5;
+}
+.foot .dot{font-weight:800;color:var(--blue2)}
+
+.judgement{
+  border:1px solid #C9D7ED;border-radius:4px;background:linear-gradient(135deg,#F9FBFF 0%,#F2F7FE 100%);
+  padding:10px 12px;
+}
+.j-item{display:grid;grid-template-columns:18px 1fr;gap:8px;margin-bottom:7px}
+.j-item:last-child{margin-bottom:0}
+.j-no{
+  width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:1px;flex-shrink:0;
+}
+.j-txt{font-size:10.7px;color:#354152;line-height:1.48}
+.j-txt strong{color:#111}
+.j-txt ul{padding-left:13px;margin-top:3px;display:flex;flex-direction:column;gap:2px}
+.j-txt li{font-size:10.3px;color:#4A5568;line-height:1.44}
+
+.alt-view{
+  margin-top:7px;border:1px solid #DDD5BE;border-left:4px solid #9B7E2E;border-radius:4px;background:#FDFBF5;
+  padding:7px 10px;
+}
+.av-title{font-size:10.3px;font-weight:800;color:#7A5C00;margin-bottom:3px}
+.av-body{font-size:10.1px;color:#5B5040;line-height:1.48}
+.av-body strong{color:#3D3020}
+
+.footer{
+  margin-top:10px;padding-top:8px;border-top:1px solid #CCD4DF;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+}
+.source{font-size:9.45px;color:#6B7280;line-height:1.42}
+.end{font-size:11px;font-weight:800;color:#111;white-space:nowrap}
+.hl{color:#111;font-weight:800}
+
+/* PDF 저장 버튼 */
+.btn-pdf{
+  position:fixed;top:20px;right:20px;z-index:9999;
+  background:#003087;color:#fff;
+  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:10px 18px;border:none;border-radius:6px;
+  box-shadow:0 4px 14px rgba(0,48,135,.35);
+  cursor:pointer;letter-spacing:.01em;
+  transition:background .15s,box-shadow .15s;
+}
+.btn-pdf:hover{background:#0F4C9A;box-shadow:0 6px 18px rgba(0,48,135,.45)}
+
+/* ===== 모바일 반응형 ===== */
+@media (max-width:768px){
+
+  /* 기본 폰트 사이즈 상향 */
+  body{font-size:15px;}
+
+  /* 1. 전체 레이아웃 */
+  .page{
+    width:100%;
+    margin:0;
+    padding:20px 16px;
+    box-shadow:none;
+    min-height:auto;
+  }
+
+  .hd-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+  }
+
+  .hd-date{
+    text-align:left;
+    font-size:15px;
+  }
+
+  .hd-logo{font-size:26px;}
+  .hd-logo span{font-size:13px;}
+
+  /* 문서 제목 */
+  .doc-title{font-size:19px;}
+  .doc-subtitle{font-size:13px;}
+
+  /* hero 영역 */
+  .hero .label{font-size:12px;}
+  .hero .title{font-size:17px;}
+  .hero .sub{font-size:14px;}
+  .hero .sub li::before{font-size:16px;}
+
+  /* 섹션 제목 */
+  .sec-title{font-size:16px;}
+  .sec-title .bar{height:17px;}
+
+  /* 2. 그리드 스택 처리 */
+  .top-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .top-card{min-height:auto;}
+  .top-card .k{font-size:12px;}
+  .top-card .v{font-size:16px;}
+  .top-card .d{font-size:13px;}
+
+  .grid-2{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  /* 핵심 사실 */
+  .fact-item .tt{font-size:14px;}
+  .fact-item .dd{font-size:13px;}
+  .fact-item li{font-size:13px;}
+
+  /* 타임라인 */
+  .time-date{font-size:13px;}
+  .time-title{font-size:14px;}
+  .time-desc{font-size:13px;}
+
+  /* 업계 인사이트 */
+  .j-no{width:22px;height:22px;font-size:12px;}
+  .j-txt{font-size:14px;}
+  .j-txt li{font-size:13px;}
+  .av-title{font-size:13px;}
+  .av-body{font-size:13px;}
+
+  /* 주석·출처 */
+  .foot{font-size:12px;}
+  .foot .dot{font-size:12px;}
+  .source{font-size:12px;}
+  .end{font-size:14px;}
+
+  /* 3. 표 가로 스크롤 */
+  .table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+    font-size:13px;
+  }
+
+  .table th{font-size:13px;padding:6px 10px;}
+  .table td{font-size:13px;padding:6px 10px;}
+  .table td.metric{font-size:13px;white-space:normal;min-width:150px;}
+  .mythos-val{font-size:15px;}
+  .gap-badge{font-size:11px;}
+  .ver{font-size:11px;}
+
+  /* 4. PDF 버튼 모바일 위치 축소 */
+  .btn-pdf{
+    top:10px;
+    right:10px;
+    padding:6px 10px;
+    font-size:12px;
+  }
+}
+
+/* ===== 인쇄 / PDF 저장 최적화 ===== */
+@media print{
+  /* 배경색 보존 */
+  body{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* A4 세로, 페이지 여백 및 하단 페이지번호 공간 확보 */
+  @page{
+    size:A4 portrait;
+    margin:14mm 10mm 18mm 10mm;
+  }
+
+  /* 첫 페이지는 상단 여백 줄임 */
+  @page :first{
+    margin-top:8mm;
+  }
+
+  /* 페이지 번호 — 하단 중앙 */
+  @page{
+    @bottom-center{
+      content: counter(page) " / " counter(pages);
+      font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+      font-size:8.5pt;
+      color:#8A94A6;
+    }
+  }
+
+  /* body 회색 배경 제거 */
+  body{
+    background:#fff;
+  }
+
+  /* .page 여백·그림자 제거, 폭을 용지에 꽉 차게 */
+  .page{
+    width:100%;
+    margin:0;
+    padding:0 4px;
+    box-shadow:none;
+    min-height:unset;
+  }
+
+  /* 버튼 숨김 */
+  .btn-pdf{
+    display:none !important;
+  }
+
+  /* 주요 블록 페이지 중간 잘림 방지 */
+  .hero,
+  .top-card,
+  .section,
+  .fact-item,
+  .time-item,
+  .judgement,
+  .j-item,
+  .alt-view,
+  .footer{
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="btn-pdf" onclick="window.print()">📄 PDF로 저장</button>
+
+<div class="page">
+
+  <div class="hd-header">
+    <div class="hd-logo"><span>AI Trend &amp; Insight</span>AI 경영 T&amp;I</div>
+    <div class="hd-date"><span class="yr">워크이노베이션센터 AI디자인랩</span>'26. 04</div>
+  </div>
+  <div class="hd-rule"></div>
+  <div class="hd-rule2"></div>
+
+  <div class="doc-title-block">
+    <div class="doc-title">앤트로픽 '미토스(Mythos)' 이슈 브리핑</div>
+    <div class="doc-subtitle">기존 모델인 '오푸스(Opus)'가 최고의 완성작·걸작을 뜻한다면, '미토스(Mythos)'는 시대를 정의하는 '권위 있는 서사·세계관'을 의미합니다.<br>답변의 완성도에서 자율적 체계로 — AI의 역할 자체를 재정의하겠다는 앤트로픽의 의지가 담긴 작명입니다.</div>
+  </div>
+
+  <div class="hero">
+    <div class="label">KEY MESSAGE</div>
+    <div class="title">AI가 '질문에 답하는 도구'에서 <span class="hl">'스스로 목표를 실행하는 주체'</span>로 격상됐습니다.</div>
+    <div class="sub">
+      <ul>
+        <li><b>미토스(Mythos):</b> 목표를 주면 조사·추론·코딩·실행을 스스로 이어가는 자율 과업 수행이 가능한 신모델, 보안 공격 위험성 확인으로 일반배포 보류</li>
+        <li><b>업계 시사점:</b> 기존 보안 방어 체계의 한계 노출 및 AI 기반 보안 위협 현실화</li>
+        <li><b>대응 트렌드:</b> 무조건적 AI 차단보다는, 자체 보안 점검과 방어체계 고도화에 AI를 선제 활용하는 기조로 전환</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <div class="top-card">
+      <div class="k">WHAT CHANGED</div>
+      <div class="v">답변형 AI → 자율 실행형 AI</div>
+      <div class="d">질문에 답하던 역할에서, 목표 하나로 조사·코딩·테스트를 스스로 완수하는 실행 단위로 전환됐습니다.</div>
+    </div>
+    <div class="top-card">
+      <div class="k">WHY PRIVATE</div>
+      <div class="v">AI 능력보다 보안 위험 통제가 먼저</div>
+      <div class="d">내부 테스트에서 사이버 공격 역량이 공개 배포 가능한 수준을 넘어섰다고 판단. 현재 방어 연합 <span class="hl">Project Glasswing</span>에만 제한 제공 중입니다.</div>
+    </div>
+    <div class="top-card">
+      <div class="k">MANAGEMENT POINT</div>
+      <div class="v">방어 체계도 AI 기준으로 재설계</div>
+      <div class="d">기존 보안 방어 체계로는 속도와 대응력 모두에서 한계에 직면합니다. 탐지·패치·대응·복구 전 과정에 AI를 연결해야 합니다.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="grid-2">
+      <div>
+        <div class="sec-title"><span class="bar"></span>핵심 사실</div>
+        <div class="fact-list">
+
+          <div class="fact-item">
+            <div class="tt">1) 범용 자율 실행 모델로의 점프 (오푸스 → 미토스)</div>
+            <ul>
+              <li><b>오푸스:</b> 최고의 답변 생성에 집중 &nbsp;→&nbsp; <b>미토스:</b> 목표를 주면 조사·추론·코딩·실행을 <b>스스로 완수</b></li>
+              <li>특정 분야 특화 없이, <b>어떤 영역에서든 자율로 작동하는 가장 강력한 범용 모델</b>이 개발 목표</li>
+            </ul>
+          </div>
+
+          <div class="fact-item">
+            <div class="tt">2) 압도적 보안 성능이 낳은 역설적 위협 수준</div>
+            <ul>
+              <li>내부 테스트 결과 보안 분야에서 <b>기존 도구·전문가 수준을 압도하는 성능</b> 확인</li>
+              <li>소프트웨어·웹 취약점 식별 → 침투 및 공격 → 흔적 지우기까지 <b>자율 수행</b>이 치명적 위협으로 판단됨</li>
+              <li style="list-style:none;padding-left:2px;margin-top:3px;"><ul style="padding-left:12px;gap:2px;">
+                <li>27년간 발견 못한 치명적 보안 약점을 미토스가 찾아내 원격 공격까지 성공 <b>(보안이 가장 철저한 운영체제, OpenBSD 사례)</b></li>
+                <li>500만 번의 검증도 놓친 16년 된 숨은 약점을 단숨에 발굴 <b>(전 세계 대다수 프로그램이 쓰는 표준 영상 소프트웨어, FFmpeg 사례)</b></li>
+              </ul></li>
+            </ul>
+          </div>
+
+          <div class="fact-item">
+            <div class="tt">3) 배포 보류 및 방어 연합 '<span class="hl">프로젝트 글래스윙(Project Glasswing)</span>' 구축</div>
+            <ul>
+              <li>통제 불가 판단 → <b>일반 배포 전면 보류</b></li>
+              <li>AWS·애플·구글·크라우드스트라이크 등과 <b>방어 연합 구성</b>, 최대 <b>1억 달러 수준의 토큰</b> 배정</li>
+              <li>각 기관이 미토스로 <b>자기 시스템 취약점을 직접 찾고 수정</b>하는 선제 방어 구조</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title"><span class="bar"></span>미토스 관련 일지</div>
+        <div class="timeline">
+          <div class="time-item">
+            <div class="time-date">3/26</div>
+            <div class="time-box">
+              <div class="time-title">미토스 존재 첫 공개</div>
+              <div class="time-desc">기술 이슈로 외부에 처음 알려졌습니다.</div>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="time-date">3/29</div>
+            <div class="time-box">
+              <div class="time-title">앤트로픽, 백악관 긴급 보고</div>
+              <div class="time-desc">기술 이슈에서 정책·안보 이슈로 전환.</div>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="time-date">4/7</div>
+            <div class="time-box">
+              <div class="time-title">미 재무장관·연준 의장, 월가 CEO 긴급 소집</div>
+              <div class="time-desc">미토스 보안 위협 엄중 경고 및 각 기관 자체 시스템 취약점 탐지 및 방어 목적으로 미토스 활용 촉구.</div>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="time-date">4/12</div>
+            <div class="time-box">
+              <div class="time-title">영국 중앙은행·금융당국 긴급 협의</div>
+              <div class="time-desc">글로벌 금융권 공동 대응 체계 논의.</div>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="time-date">4/13</div>
+            <div class="time-box">
+              <div class="time-title">한국 금감원, 금융권 긴급회의</div>
+              <div class="time-desc">국내 AI 기반 보안 위협 점검 시작.</div>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="time-date">4/14</div>
+            <div class="time-box">
+              <div class="time-title">국내 정부·민간 합동 점검</div>
+              <div class="time-desc">과기정통부·통신사·플랫폼사 합동 점검 단계 진입.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-div"></div>
+
+  <div class="section">
+    <div class="sec-title"><span class="bar"></span>데이터로 보는 수준 변화</div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>지표</th>
+          <th>Mythos</th>
+          <th>Opus 4.6</th>
+          <th>GPT</th>
+          <th>Gemini</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row-warn">
+          <td colspan="5">&#9650; 보안·공격 역량</td>
+        </tr>
+        <tr>
+          <td class="metric">브라우저 취약점 공격 성공률 *</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">84%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-red" style="width:84%"></div></div>
+              <span class="gap-badge gap-red">Opus 대비 +68.8%p</span>
+            </div>
+          </td>
+          <td class="num">15.2%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+        <tr class="cat-row">
+          <td colspan="5">&#9650; 소프트웨어 엔지니어링 역량</td>
+        </tr>
+        <tr>
+          <td class="metric">버그 수정 ①</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">93.9%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:93.9%"></div></div>
+              <span class="gap-badge gap-blue">Opus 대비 +13.1%p</span>
+            </div>
+          </td>
+          <td class="num">80.8%</td>
+          <td class="num">80.0%<span class="ver">GPT-5.2</span></td>
+          <td class="num">80.6%<span class="ver">Gemini 3.1 Pro</span></td>
+        </tr>
+        <tr>
+          <td class="metric">고난도 버그 수정 ②</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">77.8%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:77.8%"></div></div>
+              <span class="gap-badge gap-blue">Opus 대비 +21.0%p</span>
+            </div>
+          </td>
+          <td class="num">53.4%</td>
+          <td class="num">56.8%<span class="ver">GPT-5.3-Codex</span></td>
+          <td class="num">54.2%<span class="ver">Gemini 3.1 Pro</span></td>
+        </tr>
+        <tr>
+          <td class="metric">코드 및 시각(이미지) 통합 이해 능력 ③</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">59.0%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:59%"></div></div>
+              <span class="gap-badge gap-blue">Opus 대비 +31.9%p</span>
+            </div>
+          </td>
+          <td class="num">27.1%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="metric">시스템 연속작업 자율 제어 ④</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">82.0%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:82%"></div></div>
+              <span class="gap-badge gap-blue">GPT 대비 +4.7%p</span>
+            </div>
+          </td>
+          <td class="num">65.4%</td>
+          <td class="num">77.3%<span class="ver">GPT-5.3-Codex</span></td>
+          <td class="num">68.5%<span class="ver">Gemini 3.1 Pro</span></td>
+        </tr>
+        <tr class="cat-row">
+          <td colspan="5">&#9650; 지식·추론 역량</td>
+        </tr>
+        <tr>
+          <td class="metric">고난도 추론·도구 활용 ⑤</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">64.7%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:64.7%"></div></div>
+              <span class="gap-badge gap-blue">Opus 대비 +11.6%p</span>
+            </div>
+          </td>
+          <td class="num">53.1%</td>
+          <td class="num">52.1%<span class="ver">GPT-5.4</span></td>
+          <td class="num">51.4%<span class="ver">Gemini 3.1 Pro</span></td>
+        </tr>
+        <tr>
+          <td class="metric">대학원급 과학 추론 ⑥</td>
+          <td class="num">
+            <div class="mythos-cell">
+              <div class="mythos-val">94.6%</div>
+              <div class="mythos-bar-wrap"><div class="mythos-bar-fill mythos-bar-blue" style="width:94.6%"></div></div>
+              <span class="gap-badge gap-blue">Gemini 대비 +0.3%p</span>
+            </div>
+          </td>
+          <td class="num">91.3%</td>
+          <td class="num">93.0%<span class="ver">GPT-5.4</span></td>
+          <td class="num">94.3%<span class="ver">Gemini 3.1 Pro</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="foot">
+      <span class="dot">* </span>브라우저 취약점 공격 성공률은 매일경제 기사 기준 수치입니다.<br/>
+      <span class="dot">① </span>실제 소프트웨어 버그 수정 (SWE-bench Verified) &nbsp;&nbsp;
+      <span class="dot">② </span>다양한 언어·환경의 고난도 버그 수정 (SWE-bench Pro) &nbsp;&nbsp;
+      <span class="dot">③ </span>코드+이미지 통합 이해·수정 (Software Bench Multi-modal)<br/>
+      <span class="dot">④ </span>터미널 다단계 연속 작업 (PC의 시스템 명령창을 직접 제어하여 작업 수행) &nbsp;&nbsp;
+      <span class="dot">⑤ </span>고난도 지식 문제를 도구와 함께 해결 (HLE w/ tools) &nbsp;&nbsp;
+      <span class="dot">⑥ </span>대학원 수준 과학 추론 (GPQA Diamond)
+    </div>
+  </div>
+
+  <div class="section-div"></div>
+
+  <div class="section">
+    <div class="sec-title"><span class="bar"></span>업계 동향 &amp; 인사이트</div>
+    <div class="judgement">
+      <div class="j-item">
+        <div class="j-no">1</div>
+        <div class="j-txt">
+          <strong>글로벌 빅테크, AI 에이전트 전면 도입 가속화</strong>
+          <ul>
+            <li>구글·마이크로소프트·아마존 등은 업무 전반에 AI 에이전트를 연결하는 <b>실행형 인프라 구축</b>에 이미 돌입</li>
+            <li>'도구로서의 AI'에서 <b>'실행 단위로서의 AI'</b>로의 전환이 업계 전반에서 빠르게 진행 중</li>
+          </ul>
+        </div>
+      </div>
+      <div class="j-item">
+        <div class="j-no">2</div>
+        <div class="j-txt">
+          <strong>보안 업계, AI 기반 방어 체계로 전면 전환 중</strong>
+          <ul>
+            <li>크라우드스트라이크·팔로알토 등 주요 보안 기업들이 <b>AI 자율 탐지·대응(Agentic Security)</b>을 새로운 표준으로 채택</li>
+            <li>Project Glasswing 합류는 이 흐름의 상징 — <b>방어 자동화가 곧 경쟁력</b>이 되는 구조로 재편</li>
+          </ul>
+        </div>
+      </div>
+      <div class="j-item">
+        <div class="j-no">3</div>
+        <div class="j-txt">
+          <strong>각국 정부·금융당국, AI 보안 거버넌스 정립 착수</strong>
+          <ul>
+            <li>미국·영국·한국 금융당국이 AI 기반 사이버 위협에 대한 <b>긴급 점검 및 대응 체계 수립</b>에 착수</li>
+            <li>AI 도입에 대한 <b>규제 프레임워크와 보안 요건 강화</b>가 전 산업군으로 확산될 전망</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="alt-view">
+      <div class="av-title">&#9642; 업계의 다른 시각 — 공개 보류를 둘러싼 해석</div>
+      <div class="av-body">보안 우려라는 표면적 이유 외에도, <strong>① 대규모 서비스를 감당할 서버·연산 인프라 부족</strong>(경쟁사 오픈AI의 평가) <strong>② 중국 등 경쟁 진영의 무단 기술 복제(지식 증류, Distillation) 원천 차단</strong>을 위한 고도의 전략적 판단이라는 분석이 공존합니다. 어느 시각이 맞든, 이 수준의 모델이 실전 배포에 가까워지고 있다는 사실은 변하지 않습니다.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="source">
+      참고: Anthropic Project Glasswing / Claude Mythos Preview System Card / OpenAI GPT-5.2·5.3·5.4 공식 자료 / Google DeepMind Gemini 3.1 Pro Model Card / AISI / Reuters / 매일경제 / 한국경제
+    </div>
+    <div class="end">끝.</div>
+  </div>
+
+</div>
+</body>
+</html>
