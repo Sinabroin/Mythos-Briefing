@@ -163,6 +163,7 @@ body{
 .source{font-size:9.45px;color:#6B7280;line-height:1.42}
 .end{font-size:11px;font-weight:800;color:#111;white-space:nowrap}
 .hl{color:#111;font-weight:800}
+.scroll-hint{display:none;}
 
 /* PDF 저장 버튼 */
 .btn-pdf{
@@ -214,20 +215,26 @@ body{
   .hero .label{font-size:12px;}
   .hero .title{font-size:17px;}
   .hero .sub{font-size:14px;}
-  /* 키 메세지 서브항목: 불릿 / 라벨 / 내용 3컬럼 정렬 */
-  .hero .sub li{
+  /* 키 메세지 서브항목: ul을 그리드 컨테이너로 올려 3열 공유 */
+  .hero .sub ul{
     display:grid;
-    grid-template-columns:18px auto 1fr;
-    align-items:baseline;
+    grid-template-columns:1.2em max-content 1fr;
     column-gap:5px;
-    row-gap:0;
+    row-gap:6px;
+    align-items:start;
+  }
+  /* li를 투명하게 → 자식(::before, b, 텍스트)이 ul 그리드 아이템으로 직접 참여 */
+  .hero .sub li{
+    display:contents;
   }
   .hero .sub li::before{
     font-size:16px;
-    line-height:1.6;
+    line-height:1.55;
   }
+  /* 라벨은 줄바꿈 없이 한 줄 유지 → max-content 열 너비 기준이 됨 */
   .hero .sub li b{
     white-space:nowrap;
+    line-height:1.55;
   }
 
   /* 섹션 제목 */
@@ -272,6 +279,16 @@ body{
   .foot .dot{font-size:12px;}
   .source{font-size:12px;}
   .end{font-size:14px;}
+
+  /* 표 스크롤 안내 문구 */
+  .scroll-hint{
+    display:inline;
+    margin-left:8px;
+    font-size:11px;
+    font-weight:400;
+    color:#8A94A6;
+    letter-spacing:.01em;
+  }
 
   /* 3. 표 가로 스크롤 */
   .table{
@@ -500,7 +517,7 @@ body{
   <div class="section-div"></div>
 
   <div class="section">
-    <div class="sec-title"><span class="bar"></span>데이터로 보는 수준 변화</div>
+    <div class="sec-title"><span class="bar"></span>데이터로 보는 수준 변화<span class="scroll-hint">&#8594; 우측으로 스크롤</span></div>
     <table class="table">
       <thead>
         <tr>
